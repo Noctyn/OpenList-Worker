@@ -1325,7 +1325,7 @@ export async function getDriver(
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "")
     if (normDriver === "local") {
-      return createDriver(driverName, storageConfig)
+      return await createDriver(driverName, storageConfig)
     }
 
     if (!storageConfig) {
@@ -1338,7 +1338,7 @@ export async function getDriver(
     const cached = driverCache.get(cacheKey)
     if (cached) return cached
 
-    return getOrCreateDriver(driverInitCache, cacheKey, async () => {
+    return await getOrCreateDriver(driverInitCache, cacheKey, async () => {
       const ready = driverCache.get(cacheKey)
       if (ready) return ready
       const driver = await createDriver(driverName, storageConfig)
