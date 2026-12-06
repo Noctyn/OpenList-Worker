@@ -308,7 +308,7 @@ export class FeishuDriver implements StorageDriver {
           throw new Error(`Failed to download ${name}: HTTP ${res.status}`)
         }
         const arrayBuf = await res.arrayBuffer()
-        await this.client.upload(name, Buffer.from(arrayBuf), dstNode.token)
+        await this.client.upload(name, new Uint8Array(arrayBuf), dstNode.token)
       }
     }
   }
@@ -338,7 +338,7 @@ export class FeishuDriver implements StorageDriver {
   async put(
     virtualPath: string,
     physicalPath: string,
-    content: Buffer,
+    content: Uint8Array,
   ): Promise<void> {
     const clean = this.cleanPath(physicalPath)
     const lastSlash = clean.lastIndexOf("/")

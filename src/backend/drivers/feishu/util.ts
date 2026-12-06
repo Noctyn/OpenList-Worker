@@ -53,7 +53,7 @@ export function getCsrfToken(cookieStr: string): string {
   return ""
 }
 
-export function adler32(buf: Uint8Array | Buffer): string {
+export function adler32(buf: Uint8Array): string {
   let a = 1
   let b = 0
   const MOD = 65521
@@ -302,7 +302,7 @@ export class FeishuClient {
     }
   }
 
-  async upload(name: string, content: Uint8Array | Buffer, mountNodeToken: string): Promise<string> {
+  async upload(name: string, content: Uint8Array, mountNodeToken: string): Promise<string> {
     const totalSize = content.length
 
     // 1. Prepare upload
